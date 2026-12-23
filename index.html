@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Omnia Mahmoud — Mechatronics Engineering Student at the Technological College, Capital University (جامعة العاصمة)." />
+  <title>Omnia Mahmoud | Mechatronics Engineering Portfolio 🌸</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans (EN) + Alexandria & Cairo (AR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Alexandria"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
+            display: ['"Playfair Display"', '"Alexandria"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #FFF7FA;
+      --bg-secondary: #FFF0F6;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #FFFFFF;
+      --border-soft: rgba(231, 84, 128, 0.16);
+      --border-hover: rgba(231, 84, 128, 0.44);
+      --accent-pink: #E75480;
+      --accent-rose-gold: #D4919B;
+      --accent-soft: #FBCFE8;
+      --text-primary: #4A2535;
+      --text-secondary: #6E4557;
+      --text-muted: #986F82;
+      --shadow-soft: 0 14px 36px -14px rgba(231, 84, 128, 0.2);
+    }
+
+    html.dark {
+      --bg-primary: #1F101A;
+      --bg-secondary: #261320;
+      --surface: rgba(45, 23, 38, 0.86);
+      --surface-solid: #2D1726;
+      --border-soft: rgba(249, 168, 212, 0.18);
+      --border-hover: rgba(244, 114, 182, 0.5);
+      --accent-pink: #F472B6;
+      --accent-rose-gold: #E5A9B3;
+      --accent-soft: rgba(244, 114, 182, 0.22);
+      --text-primary: #FDF2F8;
+      --text-secondary: #F5D0E3;
+      --text-muted: #C99FB4;
+      --shadow-soft: 0 18px 42px -16px rgba(0, 0, 0, 0.48);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    html[lang="ar"] body { font-family: 'Cairo', sans-serif; line-height: 1.8; }
+    html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] .font-serif, html[lang="ar"] .font-display {
+      font-family: 'Alexandria', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .univ-line { display: block; white-space: nowrap; }
+
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 120;
+      background: linear-gradient(90deg, #F472B6 0%, #E75480 50%, #C084FC 100%);
+      box-shadow: 0 0 10px rgba(231, 84, 128, 0.55);
+      transition: width 0.08s linear;
+    }
+
+    .bg-primary { background-color: var(--bg-primary); }
+    .bg-secondary { background-color: var(--bg-secondary); }
+    .text-primary { color: var(--text-primary); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+    .text-pink-accent { color: var(--accent-pink); }
+    .border-soft { border-color: var(--border-soft); }
+
+    .soft-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-soft);
+      border-radius: 1.75rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .soft-card:hover { transform: translateY(-4px); border-color: var(--border-hover); }
+
+    .nav-pill {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .gradient-rose {
+      background: linear-gradient(120deg, #E75480 0%, #F472B6 50%, #C084FC 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, #EC4899 0%, #E75480 60%, #D946EF 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -8px rgba(231, 84, 128, 0.48);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+    .btn-rose:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -8px rgba(231, 84, 128, 0.6); opacity: 0.96; }
+
+    .rose-ambient {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(251, 207, 232, 0.45), transparent 40%),
+        radial-gradient(circle at 88% 80%, rgba(243, 232, 255, 0.48), transparent 42%);
+    }
+    html.dark .rose-ambient {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(244, 114, 182, 0.14), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(192, 132, 252, 0.12), transparent 44%);
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes gentleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    .animate-gentle-float { animation: gentleFloat 5s ease-in-out infinite; }
+
+    .chibi-3d-sticker {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      transform-style: preserve-3d; perspective: 700px; cursor: pointer; user-select: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+      filter: drop-shadow(0 12px 18px rgba(231, 84, 128, 0.28));
+      animation: chibi3dFloat 4.6s ease-in-out infinite;
+    }
+    .chibi-3d-sticker:hover { filter: drop-shadow(0 18px 26px rgba(231, 84, 128, 0.45)); z-index: 25; }
+    .chibi-3d-sticker img { width: 100%; height: 100%; object-fit: contain; border-radius: 1rem; pointer-events: none; transform: translateZ(18px); }
+    .chibi-3d-sticker.delay-1 { animation-delay: 0.4s; }
+    .chibi-3d-sticker.delay-2 { animation-delay: 0.9s; }
+    .chibi-3d-sticker.delay-3 { animation-delay: 1.4s; }
+    .chibi-3d-sticker.delay-4 { animation-delay: 1.9s; }
+
+    .chibi-3d-fallback {
+      display: none; width: 100%; height: 100%; border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(251, 207, 232, 0.92), rgba(243, 232, 255, 0.92));
+      border: 2px solid rgba(231, 84, 128, 0.35);
+      align-items: center; justify-content: center; font-size: 1.8rem; transform: translateZ(18px);
+    }
+    html.dark .chibi-3d-fallback {
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.25), rgba(192, 132, 252, 0.22));
+      border-color: rgba(249, 168, 212, 0.4);
+    }
+
+    @keyframes chibi3dFloat {
+      0%, 100% { transform: perspective(700px) translateY(0px) rotateX(0deg) rotateY(-4deg) rotateZ(-1.5deg); }
+      50% { transform: perspective(700px) translateY(-10px) rotateX(4deg) rotateY(6deg) rotateZ(2deg); }
+    }
+
+    #back-to-top {
+      position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 70; width: 44px; height: 44px; border-radius: 9999px;
+      background: var(--surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hover); color: var(--accent-pink); box-shadow: var(--shadow-soft);
+      display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transform: translateY(14px);
+      transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background-color 0.25s ease;
+    }
+    html[dir="rtl"] #back-to-top { left: auto; right: 1.5rem; }
+    #back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    #back-to-top:hover { background: var(--surface-solid); transform: translateY(-3px); }
+
+    .modal-backdrop { opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+    .modal-backdrop.open { opacity: 1; visibility: visible; }
+    .modal-panel {
+      background: var(--surface-solid); border: 1px solid var(--border-soft);
+      box-shadow: 0 24px 60px -20px rgba(74, 37, 53, 0.32);
+      transform: translateY(16px) scale(0.97); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel { transform: translateY(0) scale(1); }
+
+    #chibi-widget {
+      position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 80;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; max-width: 260px; pointer-events: none;
+    }
+    html[dir="rtl"] #chibi-widget { right: auto; left: 1.25rem; align-items: flex-start; }
+    #chibi-widget > * { pointer-events: auto; }
+
+    #chibi-bubble {
+      position: relative; background: var(--surface); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hover); box-shadow: var(--shadow-soft); border-radius: 1.35rem;
+      padding: 0.65rem 0.9rem; color: var(--text-primary); font-size: 0.85rem; font-weight: 600; line-height: 1.45; text-align: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    #chibi-bubble::after {
+      content: ""; position: absolute; bottom: -6px; right: 34px; width: 12px; height: 12px;
+      background: var(--surface); border-right: 1px solid var(--border-hover); border-bottom: 1px solid var(--border-hover); transform: rotate(45deg);
+    }
+    html[dir="rtl"] #chibi-bubble::after { right: auto; left: 34px; }
+    #chibi-bubble.pop { transform: scale(1.06); }
+
+    .chibi-pill {
+      background: var(--surface); border: 1px solid var(--border-soft); color: var(--text-secondary);
+      border-radius: 9999px; padding: 0.22rem 0.55rem; font-size: 0.68rem; font-weight: 700; cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .chibi-pill:hover { transform: translateY(-1px); border-color: var(--accent-pink); color: var(--accent-pink); background: var(--surface-solid); }
+
+    #chibi-character-btn {
+      position: relative; width: 100px; height: 100px; background: transparent; border: none; padding: 0;
+      cursor: pointer; outline: none; display: flex; align-items: center; justify-content: center;
+      animation: chibiIdle 3.8s ease-in-out infinite;
+    }
+    #chibi-character-btn::before {
+      content: ""; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 72px; height: 18px;
+      border-radius: 9999px; background: radial-gradient(circle, rgba(244, 114, 182, 0.55) 0%, rgba(192, 132, 252, 0.25) 60%, transparent 100%);
+      filter: blur(4px); z-index: 0;
+    }
+    #chibi-character-btn.bounce { animation: chibiBounce 0.55s cubic-bezier(0.28, 0.84, 0.42, 1); }
+    @keyframes chibiIdle { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.03); } }
+    @keyframes chibiBounce {
+      0% { transform: translateY(0) scale(1, 1); } 25% { transform: translateY(-14px) scale(0.96, 1.06); }
+      55% { transform: translateY(0) scale(1.06, 0.94); } 80% { transform: translateY(-5px) scale(0.99, 1.02); } 100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    .chibi-heart {
+      position: fixed; pointer-events: none; z-index: 95; font-size: 1.05rem;
+      animation: heartFloatUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes heartFloatUp {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.35) rotate(var(--rot)); }
+    }
+
+    #chibi-restore-btn {
+      position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 80; display: none; width: 52px; height: 52px; border-radius: 9999px;
+      background: linear-gradient(135deg, #EC4899 0%, #E75480 60%, #C084FC 100%); color: #FFFFFF; font-size: 1.45rem;
+      box-shadow: 0 12px 26px -8px rgba(231, 84, 128, 0.55); border: 2px solid rgba(255, 255, 255, 0.7);
+      cursor: pointer; align-items: center; justify-content: center; transition: transform 0.25s ease;
+    }
+    html[dir="rtl"] #chibi-restore-btn { right: auto; left: 1.25rem; }
+    #chibi-restore-btn:hover { transform: scale(1.08) translateY(-2px); }
+    #chibi-restore-btn.visible { display: flex; }
+
+    @media (max-width: 640px) {
+      #chibi-widget { bottom: 0.75rem; right: 0.75rem; max-width: 220px; }
+      html[dir="rtl"] #chibi-widget { right: auto; left: 0.75rem; }
+      #chibi-character-btn { width: 84px; height: 84px; }
+      #chibi-bubble { font-size: 0.78rem; padding: 0.55rem 0.75rem; }
+      #back-to-top { bottom: 0.9rem; left: 0.9rem; width: 40px; height: 40px; }
+      html[dir="rtl"] #back-to-top { left: auto; right: 0.9rem; }
+    }
+  </style>
+</head>
+<body class="bg-primary text-primary selection:bg-pink-200 selection:text-pink-900">
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <canvas id="petals-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <header class="fixed top-0 left-0 right-0 z-50">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-3 sm:pt-4">
+      <nav class="nav-pill flex items-center justify-between rounded-full px-4 sm:px-6 py-2.5">
+        <a href="#hero" class="flex items-center gap-2 shrink-0 group">
+          <span class="text-xl transition-transform duration-300 group-hover:scale-110" aria-hidden="true">🌸</span>
+          <span class="font-serif text-base sm:text-lg font-bold text-primary tracking-tight" data-i18n="brandName">Omnia Mahmoud</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#about" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-secondary hover:text-pink-accent transition-colors" data-i18n="navAbout">About</a>
+          <a href="#skills" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-secondary hover:text-pink-accent transition-colors" data-i18n="navSkills">Skills</a>
+          <a href="#projects" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-secondary hover:text-pink-accent transition-colors" data-i18n="navProjects">Projects</a>
+          <a href="#education" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-secondary hover:text-pink-accent transition-colors" data-i18n="navEducation">Education</a>
+          <a href="#interests" class="px-3.5 py-1.5 rounded-full text-sm font-medium text-secondary hover:text-pink-accent transition-colors" data-i18n="navInterests">Interests</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="lang-toggle" type="button" aria-label="Switch Language" class="flex items-center gap-1.5 rounded-full border border-soft px-3 py-1.5 text-xs font-bold text-primary hover:border-pink-400 transition-colors">
+            <span aria-hidden="true">🌐</span>
+            <span id="lang-toggle-label">AR</span>
+          </button>
+
+          <button id="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode" class="flex items-center gap-1.5 rounded-full border border-soft px-3 py-1.5 text-xs font-bold text-primary hover:border-pink-400 transition-colors">
+            <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
+            <span id="theme-toggle-label" class="hidden sm:inline" data-i18n="themeDark">Dark</span>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Menu" class="md:hidden flex h-8 w-8 items-center justify-center rounded-full border border-soft text-primary">
+            <svg id="menu-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            <svg id="menu-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobile-drawer" class="hidden md:hidden mt-2 nav-pill rounded-3xl p-3">
+        <div class="flex flex-col space-y-1 text-center">
+          <a href="#about" class="mobile-link py-2.5 rounded-2xl text-sm font-medium text-secondary hover:text-pink-accent" data-i18n="navAbout">About</a>
+          <a href="#skills" class="mobile-link py-2.5 rounded-2xl text-sm font-medium text-secondary hover:text-pink-accent" data-i18n="navSkills">Skills</a>
+          <a href="#projects" class="mobile-link py-2.5 rounded-2xl text-sm font-medium text-secondary hover:text-pink-accent" data-i18n="navProjects">Projects</a>
+          <a href="#education" class="mobile-link py-2.5 rounded-2xl text-sm font-medium text-secondary hover:text-pink-accent" data-i18n="navEducation">Education</a>
+          <a href="#interests" class="mobile-link py-2.5 rounded-2xl text-sm font-medium text-secondary hover:text-pink-accent" data-i18n="navInterests">Interests</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <section id="hero" class="relative min-h-screen flex items-center rose-ambient pt-28 pb-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <div class="lg:col-span-7 text-center lg:text-start">
+            <div class="inline-flex items-center justify-center lg:justify-start gap-3 mb-6">
+              <div class="inline-flex flex-col items-center lg:items-start gap-0.5 rounded-2xl border border-soft nav-pill px-4 py-2">
+                <span class="univ-line text-xs sm:text-sm font-bold text-pink-accent" data-i18n="heroUniv">Capital University</span>
+                <span class="text-[11px] sm:text-xs font-medium text-secondary" data-i18n="heroFaculty">Technological College</span>
+              </div>
+              <div class="chibi-3d-sticker delay-1 w-14 h-14 sm:w-16 sm:h-16 shrink-0" title="Coffee break! ☕💕" data-burst-icons="☕,💕,✨,🌸">
+                <img src="chibi-coffee.png" alt="Chibi drinking coffee" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="chibi-3d-fallback" aria-hidden="true">☕</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-center lg:justify-start gap-2.5 mb-2">
+              <p class="text-sm sm:text-base font-semibold text-pink-accent tracking-wide" data-i18n="heroName">Omnia Mahmoud 🎀</p>
+              <div class="chibi-3d-sticker w-12 h-12 sm:w-14 sm:h-14 shrink-0" title="Hi there! 👋💖" data-burst-icons="👋,💖,✨,🎀">
+                <img src="chibi-wave.png" alt="Chibi waving hello" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="chibi-3d-fallback" aria-hidden="true">👋</div>
+              </div>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.15] text-primary mb-5">
+              <span data-i18n="heroTitle1">Engineering Ideas</span><br />
+              <span class="gradient-rose italic" data-i18n="heroTitle2">Into Reality.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg font-medium text-secondary mb-4" data-i18n="heroSubtitle">Mechatronics Engineering Student ✨</p>
+            <p class="mx-auto lg:mx-0 max-w-xl text-sm sm:text-base text-muted leading-relaxed mb-8" data-i18n="heroIntro">
+              Passionate about robotics, automation, electronics, and intelligent control systems—blending creativity, precision, and engineering curiosity.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <a href="#projects" class="btn-rose w-full sm:w-auto px-8 py-3.5 rounded-full text-sm sm:text-base font-bold inline-flex items-center justify-center gap-2">
+                <span data-i18n="heroCta1">Explore My Portfolio</span>
+                <span aria-hidden="true">🌸</span>
+              </a>
+              <a href="#about" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-soft nav-pill text-primary text-sm sm:text-base font-bold inline-flex items-center justify-center gap-2 hover:border-pink-400 transition-colors">
+                <span data-i18n="heroCta2">About Me</span>
+                <span aria-hidden="true">✨</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-xs sm:max-w-sm animate-gentle-float">
+              <svg class="absolute -top-9 left-1/2 -translate-x-1/2 w-28 h-16 z-20 drop-shadow-md" viewBox="0 0 140 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M62 42 C50 56, 36 66, 22 72 C28 60, 34 50, 44 40 Z" fill="#F472B6" />
+                <path d="M78 42 C90 56, 104 66, 118 72 C112 60, 106 50, 96 40 Z" fill="#EC4899" />
+                <path d="M70 36 C50 10, 12 10, 14 34 C16 52, 48 48, 70 36 Z" fill="#FBCFE8" stroke="#E75480" stroke-width="2" />
+                <path d="M70 36 C90 10, 128 10, 126 34 C124 52, 92 48, 70 36 Z" fill="#FBCFE8" stroke="#E75480" stroke-width="2" />
+                <ellipse cx="70" cy="36" rx="11" ry="9" fill="#E75480" />
+                <ellipse cx="68" cy="34" rx="4" ry="2.5" fill="#FDF2F8" opacity="0.55" />
+              </svg>
+
+              <div class="soft-card p-5 pt-9 text-center">
+                <div class="relative aspect-square rounded-3xl overflow-hidden bg-gradient-to-br from-pink-100 via-rose-50 to-purple-100 dark:from-pink-950/50 dark:via-fuchsia-950/40 dark:to-purple-950/50 border border-soft flex flex-col items-center justify-center p-6">
+                  <svg class="w-40 h-40 text-pink-accent mb-2" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="90" cy="90" r="68" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 5" opacity="0.45" />
+                    <circle cx="90" cy="90" r="54" stroke="#C084FC" stroke-width="1" opacity="0.45" />
+                    <circle cx="90" cy="90" r="24" fill="#FBCFE8" opacity="0.6" />
+                    <path d="M90 66 C104 66, 114 78, 108 92 C102 106, 80 108, 72 94 C64 80, 76 66, 90 66 Z" fill="#F472B6" opacity="0.7" />
+                    <path d="M90 76 C97 76, 102 83, 98 90 C94 97, 83 96, 81 88 C79 81, 84 76, 90 76 Z" fill="#E75480" />
+                    <path d="M40 48 L42 54 L48 56 L42 58 L40 64 L38 58 L32 56 L38 54 Z" fill="#F472B6" opacity="0.8" />
+                    <path d="M140 120 L141.5 124.5 L146 126 L141.5 127.5 L140 132 L138.5 127.5 L134 126 L138.5 124.5 Z" fill="#C084FC" opacity="0.85" />
+                  </svg>
+                  <p class="font-serif text-xl font-bold text-primary" data-i18n="heroCardTitle">Omnia Mahmoud</p>
+                  <p class="text-xs text-muted mt-1" data-i18n="heroCardSub">Mechatronics &amp; Automation 🦋</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flex items-center justify-center gap-3 py-2 text-pink-accent/70 select-none" aria-hidden="true">
+      <span class="h-px w-16 sm:w-28 bg-current opacity-30"></span>
+      <span class="text-sm">🌸 🎀 🌸</span>
+      <span class="h-px w-16 sm:w-28 bg-current opacity-30"></span>
+    </div>
+
+    <section id="about" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="reveal lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-xs sm:max-w-sm">
+              <span class="absolute -top-4 -end-3 text-3xl z-20 drop-shadow-sm rotate-12" aria-hidden="true">🎀</span>
+              <span class="absolute -bottom-3 -start-3 text-2xl z-20 drop-shadow-sm" aria-hidden="true">🌷</span>
+
+              <div class="chibi-3d-sticker delay-3 absolute -bottom-5 -end-4 sm:-end-8 w-20 h-20 sm:w-24 sm:h-24 z-30" title="So cute! 💕" data-burst-icons="💕,💖,💓,🌸,🎀">
+                <img src="chibi-hearts.png" alt="Chibi with hearts" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="chibi-3d-fallback" aria-hidden="true">💕</div>
+              </div>
+
+              <div class="soft-card p-3.5 rounded-t-[10rem] rounded-b-[2rem] border-2 border-pink-200/80 dark:border-pink-400/35 shadow-xl shadow-pink-200/40 dark:shadow-black/40">
+                <div class="relative aspect-[4/5] rounded-t-[9rem] rounded-b-[1.5rem] overflow-hidden bg-gradient-to-br from-pink-100 via-rose-50 to-purple-100 dark:from-pink-950/40 dark:via-rose-950/30 dark:to-purple-950/40 border border-pink-300/60 dark:border-pink-400/30 flex flex-col items-center justify-center text-center">
+                  <img src="327593.jpg" alt="Omnia Mahmoud" class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+                  <div class="hidden flex-col items-center justify-center p-6 text-center">
+                    <div class="w-16 h-16 rounded-full bg-white/80 dark:bg-white/10 flex items-center justify-center text-3xl mb-4 shadow-sm">💕</div>
+                    <p class="font-serif text-lg font-bold text-primary" data-i18n="photoTitle">Photo Frame</p>
+                    <p class="text-xs text-muted mt-1.5 max-w-[190px]" data-i18n="photoSub">Place 327593.jpg in the same folder to display Omnia's photo.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal lg:col-span-7 text-center lg:text-start space-y-5">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-pink-accent" data-i18n="aboutEyebrow">✨ About Me</span>
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-primary leading-tight" data-i18n="aboutTitle">A Future Engineer With a Creative Touch.</h2>
+              <div class="chibi-3d-sticker delay-2 w-16 h-16 sm:w-20 sm:h-20 shrink-0" title="Sparkle! ✨" data-burst-icons="✨,💖,🌟,🎀">
+                <img src="chibi-wink.png" alt="Chibi winking" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="chibi-3d-fallback" aria-hidden="true">😉</div>
+              </div>
+            </div>
+            <p class="text-secondary text-base leading-relaxed" data-i18n="aboutP1">
+              I'm Omnia Mahmoud, an ambitious Mechatronics Engineering student at the Technological College,
+              <span class="univ-line font-bold text-pink-accent mt-1">Capital University</span>
+            </p>
+            <p class="text-muted text-sm sm:text-base leading-relaxed" data-i18n="aboutP2">
+              I am passionate about robotics, automation, electronics, and intelligent control systems—combining mechanics, coding, and smart design to turn ideas into meaningful reality. 🌸
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="py-20 sm:py-24 bg-secondary border-y border-soft">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-pink-accent mb-2" data-i18n="skillsEyebrow">🌸 Capabilities</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-primary" data-i18n="skillsTitle">Engineering Skills</h2>
+          <p class="mt-3 text-sm sm:text-base text-muted" data-i18n="skillsSubtitle">The four core pillars of Mechatronics Engineering I'm currently exploring and developing.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="reveal soft-card p-6 text-center flex flex-col justify-between">
+            <div>
+              <div class="mx-auto w-14 h-14 rounded-2xl bg-pink-100 dark:bg-pink-500/20 flex items-center justify-center text-2xl mb-4">⚙️</div>
+              <h3 class="font-serif text-lg font-bold text-primary mb-3" data-i18n="catMech">Mechanical Engineering</h3>
+              <div class="flex flex-wrap justify-center gap-2">
+                <span class="rounded-full bg-pink-50 dark:bg-white/10 px-3 py-1 text-xs font-medium text-secondary">CAD Design</span>
+                <span class="rounded-full bg-pink-50 dark:bg-white/10 px-3 py-1 text-xs font-medium text-secondary">3D Modeling</span>
+                <span class="rounded-full bg-pink-50 dark:bg-white/10 px-3 py-1 text-xs font-medium text-secondary">Mechanical Systems</span>
+              </div>
+            </div>
+            <span class="mt-5 inline-block self-center rounded-full bg-pink-100/80 dark:bg-pink-500/20 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-pink-accent" data-i18n="tagLearning">Learning</span>
+          </div>
+
+          <div class="reveal soft-card p-6 text-center flex flex-col justify-between">
+            <div>
+              <div class="mx-auto w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-500/20 flex items-center justify-center text-2xl mb-4">⚡</div>
+              <h3 class="font-serif text-lg font-bold text-primary mb-3" data-i18n="catElec">Electronics</h3>
+              <div class="flex flex-wrap justify-center gap-2">
+                <span class="rounded-full bg-purple-50 dark:bg-white/10 px-3 py-1 text-xs font-medium text-secondary">Circuit Design</span>
+                <span class="rounded-full bg-purple-50 dark:bg-white/10 px-3 py-1 text-xs font-medium text-secondary">Sensors</span>
+                <span class="rounded-full bg-purple-50 dark:bg-white/10 px-3 py-1 text-xs font-medium text-secondary">Microcontrollers</span>
+              </div>
+            </div>
+            <span class="mt-5 inline-block self-center rounded-full bg-purple-100/80 dark:bg-purple-500/20 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-pink-accent" data-i18n="tagLearning">Learning</span>
+          </div>
+
+          <div class="reveal soft-card p-6 text-center flex flex-col justify-between">
+            <div>
+              <div class="mx-auto w-14 h-14 rounded-2xl bg-rose-100 dark:bg-rose-500/20 flex items-center justify-center text-2xl mb-4">💻</div>
+              <h3 class="font-serif text-lg font-bold text-primary mb-3" data-i18n="catProg">Programming</h3>
+              <div class="flex flex-wrap justify-center gap-2">
+                <span class="rounded-full bg-rose-50 dark:bg-white/10 px-3 py-1 text-xs font-medium text-secondary">C++</span>
+                <span class="rounded-full bg-rose-50 dark:bg-white/10 px-3 py-1 text-xs font-medium text-secondary">Python</span>
+                <span class="rounded-full bg-rose-50 dark:bg-white/10 px-3 py-1 text-xs font-medium text-secondary">Arduino</span>
+              </div>
+            </div>
+            <span class="mt-5 inline-block self-center rounded-full bg-rose-100/80 dark:bg-rose-500/20 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-pink-accent" data-i18n="tagLearning">Learning</span>
+          </div>
+
+          <div class="reveal soft-card p-6 text-center flex flex-col justify-between">
+            <div>
+              <div class="mx-auto w-14 h-14 rounded-2xl bg-fuchsia-100 dark:bg-fuchsia-500/20 flex items-center justify-center text-2xl mb-4">🤖</div>
+              <h3 class="font-serif text-lg font-bold text-primary mb-3" data-i18n="catAuto">Automation &amp; Control</h3>
+              <div class="flex flex-wrap justify-center gap-2">
+                <span class="rounded-full bg-fuchsia-50 dark:bg-white/10 px-3 py-1 text-xs font-medium text-secondary">Robotics</span>
+                <span class="rounded-full bg-fuchsia-50 dark:bg-white/10 px-3 py-1 text-xs font-medium text-secondary">Control Systems</span>
+                <span class="rounded-full bg-fuchsia-50 dark:bg-white/10 px-3 py-1 text-xs font-medium text-secondary">Industrial Automation</span>
+              </div>
+            </div>
+            <span class="mt-5 inline-block self-center rounded-full bg-fuchsia-100/80 dark:bg-fuchsia-500/20 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-pink-accent" data-i18n="tagExploring">Exploring</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-pink-accent mb-2" data-i18n="projEyebrow">🎀 Portfolio</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-primary" data-i18n="projTitle">Upcoming Projects</h2>
+          <p class="mt-3 text-sm sm:text-base text-muted" data-i18n="projSubtitle">Dedicated spaces waiting for Omnia's real engineering projects as they come to life.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="reveal soft-card p-6 flex flex-col justify-between text-center">
+            <div>
+              <div class="h-36 rounded-2xl bg-gradient-to-br from-pink-100 to-rose-50 dark:from-pink-950/50 dark:to-rose-950/30 border border-soft flex items-center justify-center text-4xl mb-5">🌸</div>
+              <span class="inline-block rounded-full bg-pink-100 dark:bg-pink-500/20 px-3 py-0.5 text-[11px] font-bold text-pink-accent mb-2" data-i18n="placeholderBadge">Placeholder</span>
+              <h3 class="font-serif text-xl font-bold text-primary" data-i18n="p1Title">Project 01 — Robotics</h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed" data-i18n="p1Desc">Reserved for an upcoming robotic build and design showcase.</p>
+            </div>
+            <button data-project-idx="0" class="view-project-btn mt-6 w-full py-2.5 rounded-full border border-soft text-sm font-bold text-pink-accent hover:bg-pink-50 dark:hover:bg-white/10 transition-colors" data-i18n="viewBtn">Preview Slot →</button>
+          </article>
+
+          <article class="reveal soft-card p-6 flex flex-col justify-between text-center">
+            <div>
+              <div class="h-36 rounded-2xl bg-gradient-to-br from-purple-100 to-pink-50 dark:from-purple-950/50 dark:to-pink-950/30 border border-soft flex items-center justify-center text-4xl mb-5">🦋</div>
+              <span class="inline-block rounded-full bg-purple-100 dark:bg-purple-500/20 px-3 py-0.5 text-[11px] font-bold text-pink-accent mb-2" data-i18n="placeholderBadge">Placeholder</span>
+              <h3 class="font-serif text-xl font-bold text-primary" data-i18n="p2Title">Project 02 — Automation</h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed" data-i18n="p2Desc">Reserved for a smart control or industrial automation concept.</p>
+            </div>
+            <button data-project-idx="1" class="view-project-btn mt-6 w-full py-2.5 rounded-full border border-soft text-sm font-bold text-pink-accent hover:bg-pink-50 dark:hover:bg-white/10 transition-colors" data-i18n="viewBtn">Preview Slot →</button>
+          </article>
+
+          <article class="reveal soft-card p-6 flex flex-col justify-between text-center">
+            <div>
+              <div class="h-36 rounded-2xl bg-gradient-to-br from-rose-100 to-purple-50 dark:from-rose-950/50 dark:to-purple-950/30 border border-soft flex items-center justify-center text-4xl mb-5">🌷</div>
+              <span class="inline-block rounded-full bg-pink-100 dark:bg-pink-500/20 px-3 py-0.5 text-[11px] font-bold text-pink-accent mb-2" data-i18n="placeholderBadge">Placeholder</span>
+              <h3 class="font-serif text-xl font-bold text-primary" data-i18n="p3Title">Project 03 — Embedded</h3>
+              <p class="mt-2 text-sm text-muted leading-relaxed" data-i18n="p3Desc">Reserved for an upcoming sensor and microcontroller prototype.</p>
+            </div>
+            <button data-project-idx="2" class="view-project-btn mt-6 w-full py-2.5 rounded-full border border-soft text-sm font-bold text-pink-accent hover:bg-pink-50 dark:hover:bg-white/10 transition-colors" data-i18n="viewBtn">Preview Slot →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="py-20 sm:py-24 bg-secondary border-y border-soft">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 text-center">
+        <div class="reveal mb-10">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-pink-accent mb-2" data-i18n="eduEyebrow">🎓 Academic Journey</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-primary" data-i18n="eduTitle">Education</h2>
+        </div>
+
+        <div class="reveal soft-card p-8 sm:p-10 relative">
+          <span class="absolute -top-4 left-1/2 -translate-x-1/2 text-3xl" aria-hidden="true">🎀</span>
+          <div class="chibi-3d-sticker delay-4 absolute -top-10 -end-2 sm:-end-6 w-20 h-20 sm:w-24 sm:h-24 z-20" title="Sweet dreams! 😴💜" data-burst-icons="💤,💜,✨,🌸,🐱">
+            <img src="chibi-sleep.png" alt="Sleepy chibi with cat" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="chibi-3d-fallback" aria-hidden="true">😴</div>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-primary mt-2">
+            <span class="univ-line" data-i18n="eduUniv">Capital University</span>
+          </h3>
+          <p class="mt-2 text-base sm:text-lg font-semibold text-pink-accent" data-i18n="eduFaculty">Technological College</p>
+          <p class="mt-4 text-sm sm:text-base text-muted max-w-xl mx-auto leading-relaxed" data-i18n="eduDesc">
+            Mechatronics Engineering — Studying the intersection of mechanics, electronics, embedded programming, and intelligent automation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-pink-accent mb-2" data-i18n="intEyebrow">🦋 Passions</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-primary" data-i18n="intTitle">My Interests</h2>
+          <p class="mt-3 text-sm sm:text-base text-muted" data-i18n="intSubtitle">The fields shaping the future of intelligent engineering that inspire me most.</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
+          <div class="reveal soft-card p-6 text-center"><div class="text-3xl mb-3" aria-hidden="true">🤖</div><h3 class="font-serif text-base sm:text-lg font-bold text-primary" data-i18n="int1">Robotics</h3></div>
+          <div class="reveal soft-card p-6 text-center"><div class="text-3xl mb-3" aria-hidden="true">✨</div><h3 class="font-serif text-base sm:text-lg font-bold text-primary" data-i18n="int2">Artificial Intelligence</h3></div>
+          <div class="reveal soft-card p-6 text-center"><div class="text-3xl mb-3" aria-hidden="true">🏭</div><h3 class="font-serif text-base sm:text-lg font-bold text-primary" data-i18n="int3">Industrial Automation</h3></div>
+          <div class="reveal soft-card p-6 text-center"><div class="text-3xl mb-3" aria-hidden="true">🔌</div><h3 class="font-serif text-base sm:text-lg font-bold text-primary" data-i18n="int4">Embedded Systems</h3></div>
+          <div class="reveal soft-card p-6 text-center"><div class="text-3xl mb-3" aria-hidden="true">🌷</div><h3 class="font-serif text-base sm:text-lg font-bold text-primary" data-i18n="int5">Smart Technology</h3></div>
+          <div class="reveal soft-card p-6 text-center"><div class="text-3xl mb-3" aria-hidden="true">⚙️</div><h3 class="font-serif text-base sm:text-lg font-bold text-primary" data-i18n="int6">Mechanical Design</h3></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 rose-ambient pt-12 pb-12">
+    <div class="flex items-center justify-center gap-3 mb-8 text-pink-accent/70 select-none px-4" aria-hidden="true">
+      <span class="h-px w-16 sm:w-32 bg-current opacity-30"></span>
+      <span class="text-sm tracking-widest">🌸 🎀 🌸</span>
+      <span class="h-px w-16 sm:w-32 bg-current opacity-30"></span>
+    </div>
+
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <div class="reveal soft-card p-7 sm:p-9 text-center relative overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-pink-400 via-rose-400 to-purple-400 opacity-85"></div>
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-pink-accent mb-4" data-i18n="devLabel">Developed by</p>
+        <div class="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-3.5 px-5 py-3 rounded-2xl bg-pink-50/80 dark:bg-white/5 border border-soft shadow-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-purple-500 text-white shadow-md shadow-pink-500/35 shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+          </span>
+          <span class="font-serif text-xl sm:text-2xl font-bold text-primary tracking-tight" data-i18n="devName">Mohamed Abdelnaser</span>
+        </div>
+        <p class="mt-4 text-sm sm:text-base font-medium text-secondary" data-i18n="devRole">Computer Science Student — MSA University</p>
+        <div class="mt-7 pt-5 border-t border-soft flex flex-col sm:flex-row items-center justify-center gap-2 text-xs text-muted">
+          <span data-i18n="footerCopyright">© 2026 Omnia Mahmoud</span>
+          <span class="hidden sm:inline opacity-40" aria-hidden="true">•</span>
+          <span data-i18n="footerTagline">Mechatronics Engineering Portfolio 🌸</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="project-modal" class="modal-backdrop fixed inset-0 z-[90] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="modal-panel relative w-full max-w-md rounded-3xl p-7 text-center">
+      <button id="close-project-modal" type="button" aria-label="Close" class="absolute top-4 end-4 w-8 h-8 rounded-full border border-soft text-muted hover:text-primary">✕</button>
+      <div class="text-3xl mb-3">🌸</div>
+      <h3 id="modal-project-title" class="font-serif text-2xl font-bold text-primary"></h3>
+      <p id="modal-project-desc" class="mt-3 text-sm text-muted leading-relaxed"></p>
+      <button id="modal-project-ok" type="button" class="btn-rose mt-6 px-7 py-2.5 rounded-full text-sm font-bold" data-i18n="modalOk">Got it</button>
+    </div>
+  </div>
+
+  <button id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+  </button>
+
+  <div id="chibi-widget" aria-live="polite">
+    <div id="chibi-bubble">
+      <button id="chibi-minimize-btn" type="button" aria-label="Minimize companion" title="Hide" class="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-pink-500 text-white text-[11px] font-bold flex items-center justify-center shadow hover:bg-pink-600 transition-colors">×</button>
+      <p id="chibi-text" class="m-0">عامل ايه؟ 💕</p>
+      <div class="mt-2 flex flex-wrap justify-center gap-1">
+        <button type="button" class="chibi-pill" data-mood="greet">👋 تحية</button>
+        <button type="button" class="chibi-pill" data-mood="love">💕 حب</button>
+        <button type="button" class="chibi-pill" data-mood="miss">🥺 وحشتني</button>
+        <button type="button" class="chibi-pill" data-mood="cute">✨ لطافة</button>
+      </div>
+    </div>
+
+    <button id="chibi-character-btn" type="button" aria-label="Interact with chibi companion">
+      <img id="chibi-img" src="1c677ee7.png" alt="Cute Chibi Companion" class="relative z-10 w-full h-full object-contain drop-shadow-md rounded-2xl" />
+      <svg id="chibi-fallback" class="relative z-10 hidden w-20 h-20 drop-shadow-md" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="60" cy="64" rx="42" ry="40" fill="#5E1735" />
+        <ellipse cx="60" cy="96" rx="28" ry="18" fill="#6B1D3D" />
+        <path d="M51 86 L49 102 M69 86 L71 102" stroke="#FBCFE8" stroke-width="2.5" stroke-linecap="round" />
+        <ellipse cx="60" cy="60" rx="30" ry="28" fill="#3A1C24" />
+        <ellipse cx="60" cy="62" rx="26" ry="22" fill="#FFE6DC" />
+        <ellipse cx="42" cy="68" rx="6" ry="3.5" fill="#F472B6" opacity="0.55" />
+        <ellipse cx="78" cy="68" rx="6" ry="3.5" fill="#F472B6" opacity="0.55" />
+        <path d="M42 60 Q48 53 54 60" stroke="#3A1C24" stroke-width="3" stroke-linecap="round" />
+        <path d="M66 60 Q72 53 78 60" stroke="#3A1C24" stroke-width="3" stroke-linecap="round" />
+        <path d="M54 69 Q60 76 66 69 Z" fill="#E75480" />
+        <circle cx="46" cy="80" r="6" fill="#FFE6DC" />
+        <circle cx="74" cy="80" r="6" fill="#FFE6DC" />
+        <path d="M95 28 C95 24, 99 21, 102 24 C105 21, 109 24, 109 28 C109 33, 102 37, 102 37 C102 37, 95 33, 95 28 Z" fill="#F472B6" />
+      </svg>
+    </button>
+  </div>
+
+  <button id="chibi-restore-btn" type="button" aria-label="Show companion" title="Show companion">🎀</button>
+
+  <script>
+    const i18n = {
+      en: {
+        brandName: "Omnia Mahmoud", navAbout: "About", navSkills: "Skills", navProjects: "Projects", navEducation: "Education", navInterests: "Interests",
+        themeLight: "Light", themeDark: "Dark", heroUniv: "Capital University", heroFaculty: "Technological College", heroName: "Omnia Mahmoud 🎀",
+        heroTitle1: "Engineering Ideas", heroTitle2: "Into Reality.", heroSubtitle: "Mechatronics Engineering Student ✨",
+        heroIntro: "Passionate about robotics, automation, electronics, and intelligent control systems—blending creativity, precision, and engineering curiosity.",
+        heroCta1: "Explore My Portfolio", heroCta2: "About Me", heroCardTitle: "Omnia Mahmoud", heroCardSub: "Mechatronics & Automation 🦋",
+        aboutEyebrow: "✨ About Me", aboutTitle: "A Future Engineer With a Creative Touch.",
+        aboutP1: "I'm Omnia Mahmoud, an ambitious Mechatronics Engineering student at the Technological College, Capital University.",
+        aboutP2: "I am passionate about robotics, automation, electronics, and intelligent control systems—combining mechanics, coding, and smart design to turn ideas into meaningful reality. 🌸",
+        photoTitle: "Photo Frame", photoSub: "Place 327593.jpg in the same folder to display Omnia's photo.",
+        skillsEyebrow: "🌸 Capabilities", skillsTitle: "Engineering Skills", skillsSubtitle: "The four core pillars of Mechatronics Engineering I'm currently exploring and developing.",
+        catMech: "Mechanical Engineering", catElec: "Electronics", catProg: "Programming", catAuto: "Automation & Control",
+        tagLearning: "Learning", tagExploring: "Exploring", projEyebrow: "🎀 Portfolio", projTitle: "Upcoming Projects",
+        projSubtitle: "Dedicated spaces waiting for Omnia's real engineering projects as they come to life.",
+        placeholderBadge: "Placeholder", p1Title: "Project 01 — Robotics", p1Desc: "Reserved for an upcoming robotic build and design showcase.",
+        p2Title: "Project 02 — Automation", p2Desc: "Reserved for a smart control or industrial automation concept.",
+        p3Title: "Project 03 — Embedded", p3Desc: "Reserved for an upcoming sensor and microcontroller prototype.",
+        viewBtn: "Preview Slot →", eduEyebrow: "🎓 Academic Journey", eduTitle: "Education", eduUniv: "Capital University", eduFaculty: "Technological College",
+        eduDesc: "Mechatronics Engineering — Studying the intersection of mechanics, electronics, embedded programming, and intelligent automation.",
+        intEyebrow: "🦋 Passions", intTitle: "My Interests", intSubtitle: "The fields shaping the future of intelligent engineering that inspire me most.",
+        int1: "Robotics", int2: "Artificial Intelligence", int3: "Industrial Automation", int4: "Embedded Systems", int5: "Smart Technology", int6: "Mechanical Design",
+        devLabel: "Developed by", devName: "Mohamed Abdelnaser", devRole: "Computer Science Student — MSA University",
+        footerCopyright: "© 2026 Omnia Mahmoud", footerTagline: "Mechatronics Engineering Portfolio 🌸", modalOk: "Got it"
+      },
+      ar: {
+        brandName: "أمنية محمود", navAbout: "عني", navSkills: "المهارات", navProjects: "المشاريع", navEducation: "التعليم", navInterests: "اهتماماتي",
+        themeLight: "نهاري", themeDark: "ليلي", heroUniv: "جامعة العاصمة", heroFaculty: "الكلية التكنولوجية", heroName: "أمنية محمود 🎀",
+        heroTitle1: "تحويل الأفكار الهندسية", heroTitle2: "إلى واقع.", heroSubtitle: "طالبة هندسة الميكاترونكس ✨",
+        heroIntro: "شغوفة بالروبوتات، والأتمتة، والإلكترونيات، وأنظمة التحكم الذكية — أجمع بين الإبداع والدقة والشغف الهندسي.",
+        heroCta1: "استكشف أعمالي", heroCta2: "نبذة عني", heroCardTitle: "أمنية محمود", heroCardSub: "ميكاترونكس وأتمتة 🦋",
+        aboutEyebrow: "✨ عني", aboutTitle: "مهندسة المستقبل بلمسة إبداعية.",
+        aboutP1: "أنا أمنية محمود، طالبة طموحة في قسم هندسة الميكاترونكس بالكلية التكنولوجية، جامعة العاصمة.",
+        aboutP2: "أحب الدمج بين الميكانيكا والإلكترونيات والبرمجة وأنظمة التحكم الذكية لتحويل الأفكار إلى تكنولوجيا ذكية ومفيدة. في رحلة مستمرة من التعلم والشغف. 🌸",
+        photoTitle: "إطار الصورة", photoSub: "ضع صورة 327593.jpg في نفس الفولدر لعرض صورة أمنية.",
+        skillsEyebrow: "🌸 المهارات", skillsTitle: "المهارات الهندسية", skillsSubtitle: "الركائز الأربع الأساسية لهندسة الميكاترونكس التي أدرسها وأطورها حالياً.",
+        catMech: "هندسة ميكانيكية", catElec: "إلكترونيات", catProg: "برمجة", catAuto: "أتمتة وتحكم",
+        tagLearning: "قيد التعلم", tagExploring: "استكشاف", projEyebrow: "🎀 المعرض", projTitle: "مشاريع قادمة",
+        projSubtitle: "مساحات مخصصة بانتظار توثيق مشاريع أمنية الهندسية الحقيقية عند اكتمالها.",
+        placeholderBadge: "مساحة قادمة", p1Title: "مشروع 01 — روبوتات", p1Desc: "مساحة مخصصة لتوثيق مشروع روبوت قادم.",
+        p2Title: "مشروع 02 — أتمتة", p2Desc: "مساحة مخصصة لفكرة تحكم أو أتمتة صناعية.",
+        p3Title: "مشروع 03 — أنظمة مدمجة", p3Desc: "مساحة مخصصة لنموذج أولي يعتمد على الحساسات والمتحكمات.",
+        viewBtn: "معاينة المساحة ←", eduEyebrow: "🎓 المسار الأكاديمي", eduTitle: "التعليم", eduUniv: "جامعة العاصمة", eduFaculty: "الكلية التكنولوجية",
+        eduDesc: "تخصص هندسة الميكاترونكس — دراسة التكامل بين الميكانيكا، الإلكترونيات، البرمجة المدمجة، والأتمتة الذكية.",
+        intEyebrow: "🦋 شغفي", intTitle: "اهتماماتي", intSubtitle: "المجالات التي تصنع مستقبل الهندسة الذكية وتلهمني باستمرار.",
+        int1: "الروبوتات", int2: "الذكاء الاصطناعي", int3: "الأتمتة الصناعية", int4: "الأنظمة المدمجة", int5: "التكنولوجيا الذكية", int6: "التصميم الميكانيكي",
+        devLabel: "تم التطوير بواسطة", devName: "محمد عبد الناصر", devRole: "طالب كلية علوم الحاسب — جامعة MSA",
+        footerCopyright: "© 2026 أمنية محمود", footerTagline: "بورتفوليو هندسة الميكاترونكس 🌸", modalOk: "حسناً"
+      }
+    };
+
+    const projectDetails = {
+      en: [
+        { title: "Project 01 — Robotics", desc: "This placeholder slot is reserved for Omnia's upcoming robotics project with real photos and engineering details." },
+        { title: "Project 02 — Automation", desc: "Reserved for a real industrial automation or smart control concept developed during Omnia's studies." },
+        { title: "Project 03 — Embedded", desc: "Reserved for a hands-on microcontroller and sensor prototype once built and documented." }
+      ],
+      ar: [
+        { title: "مشروع 01 — روبوتات", desc: "هذه المساحة مخصصة لمشروع روبوت حقيقي قادم من تنفيذ أمنية مع الصور وتفاصيل التصميم." },
+        { title: "مشروع 02 — أتمتة", desc: "مخصصة لفكرة أتمتة صناعية أو نظام تحكم ذكي خلال الدراسة الجامعية." },
+        { title: "مشروع 03 — أنظمة مدمجة", desc: "مخصصة لنموذج عملي باستخدام المتحكمات الدقيقة والحساسات فور تنفيذه وتوثيقه." }
+      ]
+    };
+
+    let currentLang = localStorage.getItem('omnia_lang') || 'en';
+    let currentTheme = localStorage.getItem('omnia_theme') || 'light';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('omnia_lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('lang-toggle-label').textContent = lang === 'ar' ? 'EN' : 'AR';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key] !== undefined) el.textContent = i18n[lang][key];
+      });
+      updateThemeUI();
+    }
+
+    function updateThemeUI() {
+      const isDark = currentTheme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('theme-toggle-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-toggle-label').textContent = isDark ? i18n[currentLang].themeLight : i18n[currentLang].themeDark;
+    }
+
+    document.getElementById('lang-toggle').addEventListener('click', () => applyLanguage(currentLang === 'en' ? 'ar' : 'en'));
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('omnia_theme', currentTheme);
+      updateThemeUI();
+    });
+
+    applyLanguage(currentLang);
+    updateThemeUI();
+
+    const progressBar = document.getElementById('scroll-progress');
+    const backToTopBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      progressBar.style.width = `${docHeight > 0 ? (scrollTop / docHeight) * 100 : 0}%`;
+      backToTopBtn.classList.toggle('show', scrollTop > 320);
+    }, { passive: true });
+    backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const menuOpen = document.getElementById('menu-open');
+    const menuClose = document.getElementById('menu-close');
+    function toggleDrawer(forceClose = false) {
+      const close = forceClose || !mobileDrawer.classList.contains('hidden');
+      mobileDrawer.classList.toggle('hidden', close);
+      menuOpen.classList.toggle('hidden', !close);
+      menuClose.classList.toggle('hidden', close);
+    }
+    mobileBtn.addEventListener('click', () => toggleDrawer());
+    document.querySelectorAll('.mobile-link').forEach((l) => l.addEventListener('click', () => toggleDrawer(true)));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const projModal = document.getElementById('project-modal');
+    document.querySelectorAll('.view-project-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const d = projectDetails[currentLang][Number(btn.dataset.projectIdx)];
+        document.getElementById('modal-project-title').textContent = d.title;
+        document.getElementById('modal-project-desc').textContent = d.desc;
+        projModal.classList.add('open');
+      });
+    });
+    const closeProj = () => projModal.classList.remove('open');
+    document.getElementById('close-project-modal').addEventListener('click', closeProj);
+    document.getElementById('modal-project-ok').addEventListener('click', closeProj);
+    projModal.addEventListener('click', (e) => { if (e.target === projModal) closeProj(); });
+
+    (function initPetals() {
+      const canvas = document.getElementById('petals-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height, petals = [];
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        petals = Array.from({ length: Math.min(Math.floor(width / 85), 16) }, () => ({
+          x: Math.random() * width, y: Math.random() * height, r: Math.random() * 5 + 3.5,
+          vy: Math.random() * 0.45 + 0.25, vx: Math.random() * 0.35 - 0.15,
+          rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.015, opacity: Math.random() * 0.35 + 0.2
+        }));
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        const fillBase = document.documentElement.classList.contains('dark') ? '249, 168, 212' : '244, 114, 182';
+        petals.forEach((p) => {
+          p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.012) * 0.25; p.rot += p.vrot;
+          if (p.y > height + 15) { p.y = -15; p.x = Math.random() * width; }
+          if (p.x > width + 15) p.x = -15;
+          if (p.x < -15) p.x = width + 15;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.8, 0, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${fillBase}, ${p.opacity})`; ctx.fill(); ctx.restore();
+        });
+        requestAnimationFrame(animate);
+      }
+      window.addEventListener('load', animate);
+    })();
+
+    (function initChibiCompanion() {
+      const widget = document.getElementById('chibi-widget');
+      const restoreBtn = document.getElementById('chibi-restore-btn');
+      const minBtn = document.getElementById('chibi-minimize-btn');
+      const charBtn = document.getElementById('chibi-character-btn');
+      const bubble = document.getElementById('chibi-bubble');
+      const textEl = document.getElementById('chibi-text');
+      const imgEl = document.getElementById('chibi-img');
+      const fallbackSvg = document.getElementById('chibi-fallback');
+      if (!widget || !charBtn || !textEl) return;
+      if (imgEl && fallbackSvg) {
+        imgEl.addEventListener('error', () => { imgEl.classList.add('hidden'); fallbackSvg.classList.remove('hidden'); });
+      }
+      const allPhrases = ["عامل ايه؟ 💕", "How are you? ✨", "I love you! 💖", "أنا بحبك أوي 🎀", "وحشتني جداً 🥺🌸", "أهلاً بيكي يا قمر 🌷"];
+      const moodPhrases = {
+        greet: ["عامل ايه؟ 💕", "How are you? ✨", "أهلاً بيكي يا قمر 🌷"],
+        love: ["I love you! 💖", "أنا بحبك أوي 🎀"],
+        miss: ["وحشتني جداً 🥺🌸"],
+        cute: ["أهلاً بيكي يا قمر 🌷", "How are you? ✨"]
+      };
+      let phraseIndex = 0;
+      function spawnHearts(originEl) {
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+        const icons = ['💕', '💖', '🌸', '✨', '🎀', '💓'];
+        for (let i = 0; i < 6; i++) {
+          const h = document.createElement('span');
+          h.className = 'chibi-heart'; h.textContent = icons[Math.floor(Math.random() * icons.length)];
+          h.style.left = `${cx}px`; h.style.top = `${cy}px`;
+          h.style.setProperty('--tx', `${(Math.random() - 0.5) * 90}px`);
+          h.style.setProperty('--ty', `${-55 - Math.random() * 55}px`);
+          h.style.setProperty('--rot', `${(Math.random() - 0.5) * 50}deg`);
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 1100);
+        }
+      }
+      function showPhrase(phrase, withBurst = false) {
+        textEl.textContent = phrase;
+        bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
+        setTimeout(() => bubble.classList.remove('pop'), 260);
+        if (withBurst) {
+          charBtn.classList.remove('bounce'); void charBtn.offsetWidth; charBtn.classList.add('bounce');
+          spawnHearts(charBtn);
+        }
+      }
+      function nextPhrase(withBurst = false) { phraseIndex = (phraseIndex + 1) % allPhrases.length; showPhrase(allPhrases[phraseIndex], withBurst); }
+      charBtn.addEventListener('click', () => nextPhrase(true));
+      document.querySelectorAll('.chibi-pill').forEach((pill) => {
+        pill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pool = moodPhrases[pill.dataset.mood] || allPhrases;
+          showPhrase(pool[Math.floor(Math.random() * pool.length)], true);
+        });
+      });
+      minBtn.addEventListener('click', (e) => { e.stopPropagation(); widget.style.display = 'none'; restoreBtn.classList.add('visible'); });
+      restoreBtn.addEventListener('click', () => { restoreBtn.classList.remove('visible'); widget.style.display = 'flex'; showPhrase("أهلاً بيكي يا قمر 🌷", true); });
+      setInterval(() => { if (widget.style.display !== 'none') nextPhrase(false); }, 5500);
+    })();
+
+    (function initChibi3dStickers() {
+      const stickers = document.querySelectorAll('.chibi-3d-sticker');
+      const defaultIcons = ['💕', '💖', '✨', '🌸', '🎀'];
+      function burstFromElement(el) {
+        const rect = el.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+        const icons = el.getAttribute('data-burst-icons') ? el.getAttribute('data-burst-icons').split(',') : defaultIcons;
+        for (let i = 0; i < 6; i++) {
+          const p = document.createElement('span');
+          p.className = 'chibi-heart'; p.textContent = icons[Math.floor(Math.random() * icons.length)];
+          p.style.left = `${cx}px`; p.style.top = `${cy}px`;
+          p.style.setProperty('--tx', `${(Math.random() - 0.5) * 95}px`);
+          p.style.setProperty('--ty', `${-50 - Math.random() * 65}px`);
+          p.style.setProperty('--rot', `${(Math.random() - 0.5) * 55}deg`);
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 1100);
+        }
+      }
+      stickers.forEach((sticker) => {
+        sticker.addEventListener('mousemove', (e) => {
+          const rect = sticker.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          sticker.style.animationPlayState = 'paused';
+          sticker.style.transform = `perspective(700px) rotateX(${-y * 28}deg) rotateY(${x * 28}deg) translateZ(20px) scale(1.16)`;
+        });
+        sticker.addEventListener('mouseleave', () => { sticker.style.transform = ''; sticker.style.animationPlayState = 'running'; });
+        sticker.addEventListener('mouseenter', () => burstFromElement(sticker));
+        sticker.addEventListener('click', () => burstFromElement(sticker));
+      });
+    })();
+  </script>
+</body>
+</html>
